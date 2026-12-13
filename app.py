@@ -423,7 +423,7 @@ if st.session_state.page == "home":
         st.session_state.page = "meds"
         st.rerun()
 
-    if st.button(f"📅 ประวัติ และสะสมดาว\nเดือนนี้สำเร็จแล้ว: {len(st.session_state.completed_dates)} วัน ⭐", key="btn_history", use_container_width=True):
+    if st.button(f"📅 ประวัติ และสะสมดาว\nเดือนนี้สำเร็จแล้ว : {len(st.session_state.completed_dates)} วัน ⭐", key="btn_history", use_container_width=True):
         st.session_state.voice_msg = f"เดือนนี้คุณ{p['nickname']} ออกกำลังกายสำเร็จแล้ว {len(st.session_state.completed_dates)} วันครับ"
         st.session_state.page = "history"
         st.rerun()
