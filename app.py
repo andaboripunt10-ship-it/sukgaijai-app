@@ -2,6 +2,9 @@ import streamlit as st
 import streamlit.components.v1 as components
 from datetime import datetime
 import time
+import asyncio
+import edge_tts
+import base64
 
 # ตั้งค่าหน้าเว็บแอป
 st.set_page_config(
@@ -12,25 +15,55 @@ st.set_page_config(
 )
 
 # ==========================================
-# ฟังก์ชันเสียงพูดภาษาไทย (Web Speech API)
+# ฟังก์ชันสร้างเสียงพูด AI ภาษาไทยที่เป็นธรรมชาติ (เสียงคุณเปรมวดี)
 # ==========================================
+async def _generate_voice(text, voice="th-TH-PremwadeeNeural", rate="-8%"):
+    communicate = edge_tts.Communicate(text, voice, rate=rate)
+    audio_bytes = b""
+    async for chunk in communicate.stream():
+        if chunk["type"] == "audio":
+            audio_bytes += chunk["data"]
+    return audio_bytes
+
+@st.cache_data(show_spinner=False)
+def get_thai_audio_base64(text):
+    try:
+        audio_data = asyncio.run(_generate_voice(text))
+        return base64.b64encode(audio_data).decode()
+    except Exception:
+        return None
+
 def speak_thai(text):
     clean_text = text.replace('"', '').replace("'", "").replace("\n", " ")
-    components.html(
-        f"""
-        <script>
-            if ('speechSynthesis' in window) {{
-                window.speechSynthesis.cancel();
-                const msg = new SpeechSynthesisUtterance("{clean_text}");
-                msg.lang = 'th-TH';
-                msg.rate = 0.9;
-                window.speechSynthesis.speak(msg);
-            }}
-        </script>
-        """,
-        height=0,
-        width=0,
-    )
+    b64 = get_thai_audio_base64(clean_text)
+    if b64:
+        # เล่นเสียง AI Neural แบบซ่อนตัวเล่น (Autoplay)
+        components.html(
+            f"""
+            <audio autoplay>
+                <source src="data:audio/mp3;base64,{b64}" type="audio/mp3">
+            </audio>
+            """,
+            height=0,
+            width=0,
+        )
+    else:
+        # ระบบสำรอง: ใช้เสียงของเบราว์เซอร์หากเน็ตช้า
+        components.html(
+            f"""
+            <script>
+                if ('speechSynthesis' in window) {{
+                    window.speechSynthesis.cancel();
+                    const msg = new SpeechSynthesisUtterance("{clean_text}");
+                    msg.lang = 'th-TH';
+                    msg.rate = 0.9;
+                    window.speechSynthesis.speak(msg);
+                }}
+            </script>
+            """,
+            height=0,
+            width=0,
+        )
 
 # ==========================================
 # CSS สำหรับผู้สูงอายุ: ธีมสว่าง 100% คมชัดทุกกล่อง
