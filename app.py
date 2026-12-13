@@ -11,13 +11,12 @@ st.set_page_config(
 )
 
 # ==========================================
-# CSS สำหรับผู้สูงอายุโดยเฉพาะ: ฟอนต์ Sarabun ใหญ่คมชัด + ล้าง Dark Mode ทุกจุด
+# CSS สำหรับผู้สูงอายุ: ฟอนต์ Sarabun ใหญ่คมชัด + แยกสีปุ่มด้วย CSS :has() 100%
 # ==========================================
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap');
 
-    /* บังคับโหมดสว่างทั้งหน้าเว็บ */
     :root {
         color-scheme: light !important;
     }
@@ -43,7 +42,6 @@ st.markdown("""
         background: transparent !important;
     }
 
-    /* หัวข้อหลักใช้ฟอนต์ Prompt, เนื้อหาใช้ Sarabun ตัวใหญ่เข้ม */
     h1, h2, h3, .app-header-title, .welcome-title {
         font-family: 'Prompt', sans-serif !important;
     }
@@ -51,7 +49,7 @@ st.markdown("""
         font-family: 'Sarabun', sans-serif !important;
     }
 
-    /* บังคับตัวหนังสือหัวข้อของ Input / Radio / Checkbox ให้เป็นสีดำเข้มตัวใหญ่ (แก้ปัญหาตัวจางมองไม่เห็น) */
+    /* หัวข้อของ Input / Radio / Checkbox สีดำเข้มตัวใหญ่ */
     label[data-testid="stWidgetLabel"] p,
     div[data-testid="stRadio"] label p,
     div[data-testid="stCheckbox"] label p,
@@ -62,7 +60,7 @@ st.markdown("""
         line-height: 1.5 !important;
     }
 
-    /* ล้างพื้นหลังสีดำของช่องกรอกข้อความ (Text Input) ให้เป็นสีขาวขอบเข้ม */
+    /* ช่องกรอกข้อความสีขาวขอบเทาเข้ม */
     div[data-baseweb="input"] {
         background-color: #F8FAFC !important;
         border: 2px solid #94A3B8 !important;
@@ -77,7 +75,7 @@ st.markdown("""
         padding: 12px 14px !important;
     }
 
-    /* ล้างพื้นหลังสีดำของช่องตัวเลข (Number Input) และทำให้ปุ่ม + / - ใหญ่กดง่าย */
+    /* ช่องตัวเลข +/- สีขาวตัวใหญ่ */
     div[data-testid="stNumberInput"] > div {
         background-color: #F8FAFC !important;
         border: 2px solid #94A3B8 !important;
@@ -100,16 +98,8 @@ st.markdown("""
         fill: #0F172A !important;
     }
 
-    /* ตกแต่ง Radio Button (หน้าเลือกท่าออกกำลังกาย) ให้เป็นกรอบอ่านง่าย */
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label {
-        background-color: #F8FAFC !important;
-        border: 2px solid #CBD5E1 !important;
-        padding: 14px 16px !important;
-        border-radius: 16px !important;
-        margin-bottom: 8px !important;
-    }
-
-    /* ตกแต่ง Checkbox (หน้าตารางยา) ให้เป็นกรอบใหญ่ชัดเจน */
+    /* Radio & Checkbox เป็นกล่องอ่านง่าย */
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label,
     div[data-testid="stCheckbox"] > label {
         background-color: #F8FAFC !important;
         border: 2px solid #CBD5E1 !important;
@@ -118,7 +108,7 @@ st.markdown("""
         margin-bottom: 8px !important;
     }
 
-    /* ล้างพื้นหลังสีดำของกล่องแจ้งเตือน st.info / st.success / st.warning */
+    /* กล่องแจ้งเตือน st.info / st.success / st.warning */
     div[data-testid="stAlert"] {
         background-color: #EFF6FF !important;
         border: 2px solid #60A5FA !important;
@@ -173,16 +163,21 @@ st.markdown("""
         margin: 6px 0 0 0 !important;
     }
 
-    /* ตกแต่งปุ่มกดทั้งหมดให้ใหญ่ ชัดเจน */
+    /* โครงสร้างพื้นฐานของปุ่มทั้งหมด */
     div[data-testid="stButton"] > button,
     div[data-testid="stFormSubmitButton"] > button {
         width: 100% !important;
-        border-radius: 20px !important;
-        padding: 16px 20px !important;
+        border-radius: 22px !important;
+        padding: 18px 20px !important;
         border: none !important;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
-        min-height: 68px !important;
+        min-height: 74px !important;
         white-space: pre-line !important;
+        transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+    }
+    div[data-testid="stButton"] > button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15) !important;
     }
     div[data-testid="stButton"] > button p,
     div[data-testid="stFormSubmitButton"] > button p {
@@ -193,20 +188,95 @@ st.markdown("""
         margin: 0 !important;
     }
 
-    /* สีปุ่มหลัก (Primary = สีเขียวสดใส สำหรับปุ่มบันทึก/ตกลง/เริ่ม) */
+    /* สีปุ่มหลัก (Primary = สีเขียว) และปุ่มรอง (Secondary = สีน้ำเงินกรมท่า) */
     button[kind="primary"] {
         background: linear-gradient(135deg, #059669, #10B981) !important;
     }
     button[kind="primary"] p {
         color: #FFFFFF !important;
     }
-
-    /* สีปุ่มรอง (Secondary = สีน้ำเงินกรมท่า สำหรับปุ่มย้อนกลับ/ทั่วไป) */
     button[kind="secondary"] {
-        background: #334155 !important;
+        background: #475569 !important;
     }
     button[kind="secondary"] p {
         color: #FFFFFF !important;
+    }
+
+    /* =================================================================
+       กำหนดสีเฉพาะปุ่มในหน้าหลัก (จับคู่จาก class ของปุ่มโดยตรง 100%)
+       ================================================================= */
+    /* ปุ่มแก้ไขข้อมูล (สีเทาอ่อน ตัวอักษรเข้ม) */
+    .st-key-btn_edit button {
+        background: #F1F5F9 !important;
+        border: 2px solid #CBD5E1 !important;
+        min-height: 52px !important;
+        padding: 10px 16px !important;
+    }
+    .st-key-btn_edit button p {
+        color: #0F172A !important;
+        font-size: 17px !important;
+    }
+
+    /* ปุ่ม 1: เริ่มออกกำลังกาย (สีเขียวมรกต ตัวอักษรขาว) */
+    .st-key-btn_workout button {
+        background: linear-gradient(135deg, #059669, #10B981) !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+    }
+    .st-key-btn_workout button p {
+        color: #FFFFFF !important;
+    }
+
+    /* ปุ่ม 2: ตารางยา / เตือนกินยา (สีชมพูบานเย็น ตัวอักษรขาว) */
+    .st-key-btn_meds button {
+        background: linear-gradient(135deg, #DB2777, #EC4899) !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+    }
+    .st-key-btn_meds button p {
+        color: #FFFFFF !important;
+    }
+
+    /* ปุ่ม 3: ประวัติ & สะสมดาว (สีส้มสด ตัวอักษรขาว) */
+    .st-key-btn_history button {
+        background: linear-gradient(135deg, #EA580C, #F97316) !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+    }
+    .st-key-btn_history button p {
+        color: #FFFFFF !important;
+    }
+
+    /* ปุ่ม 4: บันทึกสุขภาพรายวัน (สีเหลืองทอง ตัวอักษรดำเข้มอ่านง่าย) */
+    .st-key-btn_health button {
+        background: linear-gradient(135deg, #FBBF24, #F59E0B) !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+    }
+    .st-key-btn_health button p {
+        color: #0F172A !important;
+    }
+
+    /* ปุ่ม 5: ตั้งค่าการแจ้งเตือน (สีฟ้าสดใส ตัวอักษรขาว) */
+    .st-key-btn_reminder button {
+        background: linear-gradient(135deg, #0284C7, #0EA5E9) !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+    }
+    .st-key-btn_reminder button p {
+        color: #FFFFFF !important;
+    }
+
+    /* ปุ่ม 6: ฉุกเฉิน / SOS (สีแดงสด ตัวอักษรขาว) */
+    .st-key-btn_sos button, .st-key-btn_sos_confirm button {
+        background: linear-gradient(135deg, #DC2626, #EF4444) !important;
+        margin-top: 8px !important;
+        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35) !important;
+    }
+    .st-key-btn_sos button p, .st-key-btn_sos_confirm button p {
+        color: #FFFFFF !important;
+        font-size: 21px !important;
+        font-weight: 700 !important;
     }
 
     /* กล่อง SOS */
@@ -222,33 +292,6 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
-
-# ฟังก์ชันเสริมช่วยเปลี่ยนสีปุ่มเฉพาะจุดด้วย JS เพื่อให้หน้าหลักมี 6 สีสวยงามเหมือน Base44
-def apply_home_button_colors():
-    st.markdown("""
-    <script>
-        const btns = window.parent.document.querySelectorAll('div[data-testid="stButton"] > button');
-        const styles = [
-            { bg: '#F1F5F9', color: '#0F172A', border: '2px solid #CBD5E1', align: 'center' }, // 0: แก้ไข
-            { bg: 'linear-gradient(135deg, #059669, #10B981)', color: '#FFFFFF', align: 'left' }, // 1: ออกกำลังกาย (เขียว)
-            { bg: 'linear-gradient(135deg, #DB2777, #EC4899)', color: '#FFFFFF', align: 'left' }, // 2: ตารางยา (ชมพู)
-            { bg: 'linear-gradient(135deg, #EA580C, #F97316)', color: '#FFFFFF', align: 'left' }, // 3: ประวัติ (ส้ม)
-            { bg: 'linear-gradient(135deg, #FBBF24, #F59E0B)', color: '#0F172A', align: 'left' }, // 4: บันทึกสุขภาพ (เหลืองตัวดำ)
-            { bg: 'linear-gradient(135deg, #0284C7, #0EA5E9)', color: '#FFFFFF', align: 'left' }, // 5: แจ้งเตือน (ฟ้า)
-            { bg: 'linear-gradient(135deg, #DC2626, #EF4444)', color: '#FFFFFF', align: 'center' } // 6: SOS (แดง)
-        ];
-        btns.forEach((btn, idx) => {
-            if (styles[idx]) {
-                btn.style.setProperty('background', styles[idx].bg, 'important');
-                btn.style.setProperty('text-align', styles[idx].align, 'important');
-                btn.style.setProperty('justify-content', styles[idx].align === 'center' ? 'center' : 'flex-start', 'important');
-                if (styles[idx].border) btn.style.setProperty('border', styles[idx].border, 'important');
-                const p = btn.querySelector('p');
-                if (p) p.style.setProperty('color', styles[idx].color, 'important');
-            }
-        });
-    </script>
-    """, unsafe_allow_html=True)
 
 # ==========================================
 # ระบบเก็บข้อมูลใน Session State
@@ -296,39 +339,38 @@ if st.session_state.page == "home":
     </div>
     """, unsafe_allow_html=True)
 
-    if st.button("⚙️ แก้ไขชื่อ / อายุ / เบอร์ฉุกเฉิน", use_container_width=True):
+    if st.button("⚙️ แก้ไขชื่อ / อายุ / เบอร์ฉุกเฉิน", key="btn_edit", use_container_width=True):
         st.session_state.page = "setup"
         st.rerun()
 
-    if st.button("🏃 เริ่มออกกำลังกาย / ยืดเส้น\nกายบริหารบนเก้าอี้ ปลอดภัย ไม่ล้ม", use_container_width=True):
+    if st.button("🏃 เริ่มออกกำลังกาย / ยืดเส้น\nกายบริหารบนเก้าอี้ ปลอดภัย ไม่ล้ม", key="btn_workout", use_container_width=True):
         st.session_state.page = "workout"
         st.rerun()
 
     pending_meds = sum(1 for m in st.session_state.meds if not m["taken"])
     med_sub = f"รอรับประทาน {pending_meds} รายการ" if pending_meds > 0 else "รับประทานครบแล้ววันนี้ ✓"
-    if st.button(f"💊 ตารางยา / เตือนกินยา\n{med_sub}", use_container_width=True):
+    if st.button(f"💊 ตารางยา / เตือนกินยา\n{med_sub}", key="btn_meds", use_container_width=True):
         st.session_state.page = "meds"
         st.rerun()
 
-    if st.button(f"📅 ประวัติ & สะสมดาว\nเดือนนี้สำเร็จแล้ว: {len(st.session_state.completed_dates)} วัน ⭐", use_container_width=True):
+    if st.button(f"📅 ประวัติ & สะสมดาว\nเดือนนี้สำเร็จแล้ว: {len(st.session_state.completed_dates)} วัน ⭐", key="btn_history", use_container_width=True):
         st.session_state.page = "history"
         st.rerun()
 
-    if st.button("🩺 บันทึกสุขภาพรายวัน\nความดันโลหิต, น้ำตาล & น้ำหนักตัว", use_container_width=True):
+    if st.button("🩺 บันทึกสุขภาพรายวัน\nความดันโลหิต, น้ำตาล & น้ำหนักตัว", key="btn_health", use_container_width=True):
         st.session_state.page = "health"
         st.rerun()
 
     rem = st.session_state.reminder
-    if st.button(f"⏰ ตั้งค่าการแจ้งเตือน\nเตือนขยับร่างกาย (เวลา {rem['hour']:02d}:{rem['minute']:02d} น.)", use_container_width=True):
+    if st.button(f"⏰ ตั้งค่าการแจ้งเตือน\nเตือนขยับร่างกาย (เวลา {rem['hour']:02d}:{rem['minute']:02d} น.)", key="btn_reminder", use_container_width=True):
         st.session_state.page = "reminder"
         st.rerun()
 
-    if st.button("🚨 ฉุกเฉิน / SOS", use_container_width=True):
+    if st.button("🚨 ฉุกเฉิน / SOS", key="btn_sos", use_container_width=True):
         st.session_state.page = "sos"
         st.rerun()
 
     st.markdown("<p style='text-align:center; color:#475569; font-size:16px; margin-top:10px;'>ออกกำลังกายวันละนิด สุขภาพดีขึ้นทุกวัน 💙</p>", unsafe_allow_html=True)
-    apply_home_button_colors()
 
 # ==========================================
 # หน้า 0: ตั้งค่าข้อมูลผู้ใช้งาน
@@ -530,7 +572,7 @@ elif st.session_state.page == "sos":
     </div>
     """, unsafe_allow_html=True)
 
-    if st.button("📞 ยืนยัน! โทรออกและส่งพิกัด GPS ทันที", type="primary", use_container_width=True):
+    if st.button("📞 ยืนยัน! โทรออกและส่งพิกัด GPS ทันที", key="btn_sos_confirm", use_container_width=True):
         st.error(f"🚨 กำลังโทรหา {p['em_name']} ({p['em_phone']}) และส่งพิกัด GPS ของคุณ{p['nickname']} แล้วครับ!")
 
     if st.button("❌ ยกเลิก / กลับหน้าหลัก", type="secondary", use_container_width=True):
