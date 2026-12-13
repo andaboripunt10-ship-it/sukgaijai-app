@@ -250,10 +250,7 @@ st.markdown("""
         color: #FFFFFF !important;
     }
 
-    /* =================================================================
-       สีปุ่มเฉพาะจุด
-       ================================================================= */
-    /* ปุ่มอ่านให้ฟัง (สีเขียวมิ้นต์อ่อน ตัวหนังสือเขียวเข้ม) */
+    /* สีปุ่มเฉพาะจุด */
     .st-key-btn_speak button {
         background: #ECFDF5 !important;
         border: 2px solid #10B981 !important;
@@ -265,7 +262,6 @@ st.markdown("""
         font-size: 18px !important;
     }
 
-    /* ปุ่มแก้ไขข้อมูล */
     .st-key-btn_edit button {
         background: #F1F5F9 !important;
         border: 2px solid #CBD5E1 !important;
@@ -277,7 +273,6 @@ st.markdown("""
         font-size: 17px !important;
     }
 
-    /* ปุ่ม 1: เริ่มออกกำลังกาย (สีเขียวมรกต) */
     .st-key-btn_workout button {
         background: linear-gradient(135deg, #059669, #10B981) !important;
         text-align: left !important;
@@ -285,7 +280,6 @@ st.markdown("""
     }
     .st-key-btn_workout button p { color: #FFFFFF !important; }
 
-    /* ปุ่ม 2: ตารางยา / เตือนกินยา (สีชมพูบานเย็น) */
     .st-key-btn_meds button {
         background: linear-gradient(135deg, #DB2777, #EC4899) !important;
         text-align: left !important;
@@ -293,7 +287,6 @@ st.markdown("""
     }
     .st-key-btn_meds button p { color: #FFFFFF !important; }
 
-    /* ปุ่ม 3: ประวัติ & สะสมดาว (สีส้มสด) */
     .st-key-btn_history button {
         background: linear-gradient(135deg, #EA580C, #F97316) !important;
         text-align: left !important;
@@ -301,7 +294,6 @@ st.markdown("""
     }
     .st-key-btn_history button p { color: #FFFFFF !important; }
 
-    /* ปุ่ม 4: บันทึกสุขภาพรายวัน (สีเหลืองทอง ตัวหนังสือดำ) */
     .st-key-btn_health button {
         background: linear-gradient(135deg, #FBBF24, #F59E0B) !important;
         text-align: left !important;
@@ -309,7 +301,6 @@ st.markdown("""
     }
     .st-key-btn_health button p { color: #0F172A !important; }
 
-    /* ปุ่ม 5: ตั้งค่าการแจ้งเตือน (สีฟ้าสดใส) */
     .st-key-btn_reminder button {
         background: linear-gradient(135deg, #0284C7, #0EA5E9) !important;
         text-align: left !important;
@@ -317,7 +308,6 @@ st.markdown("""
     }
     .st-key-btn_reminder button p { color: #FFFFFF !important; }
 
-    /* ปุ่ม 6: ฉุกเฉิน / SOS (สีแดงสด) */
     .st-key-btn_sos button, .st-key-btn_sos_confirm button {
         background: linear-gradient(135deg, #DC2626, #EF4444) !important;
         margin-top: 8px !important;
@@ -329,13 +319,11 @@ st.markdown("""
         font-weight: 700 !important;
     }
 
-    /* ปุ่มลด/เพิ่มอายุในหน้าตั้งค่า */
     .st-key-btn_age_minus button { background: #EF4444 !important; min-height: 58px !important; }
     .st-key-btn_age_minus button p { color: #FFFFFF !important; font-size: 24px !important; }
     .st-key-btn_age_plus button { background: #10B981 !important; min-height: 58px !important; }
     .st-key-btn_age_plus button p { color: #FFFFFF !important; font-size: 24px !important; }
 
-    /* กล่อง SOS */
     .sos-box {
         background-color: #FEF2F2 !important;
         border: 3px solid #DC2626 !important;
@@ -377,7 +365,7 @@ if "reminder" not in st.session_state:
 if "voice_msg" not in st.session_state:
     st.session_state.voice_msg = ""
 
-# สั่งพูดเสียงภาษาไทยหากมีคิวเสียงค้างอยู่
+# สั่งพูดเสียง AI ภาษาไทยหากมีคิวเสียงค้างอยู่
 if st.session_state.voice_msg:
     speak_thai(st.session_state.voice_msg)
     st.session_state.voice_msg = ""
@@ -392,18 +380,18 @@ st.markdown("""
 
 # ปุ่มอ่านออกเสียงให้ฟังด้านบนทุกหน้า
 voice_guides = {
-    "home": f"สวัสดีครับ คุณ{st.session_state.profile['nickname']} เลือกเมนูที่ต้องการได้เลยครับ สีเขียวเริ่มออกกำลังกาย สีชมพูตารางกินยา สีส้มประวัติสะสมดาว สีเหลืองบันทึกสุขภาพ สีฟ้าตั้งเวลาเตือน และสีแดงด้านล่างสุดสำหรับขอความช่วยเหลือฉุกเฉินครับ",
-    "setup": "หน้าตั้งค่าข้อมูลผู้ใช้งาน กรอกชื่อเล่น อายุ และเบอร์โทรศัพท์ฉุกเฉิน แล้วกดปุ่มสีเขียวด้านล่างครับ",
-    "workout": "หน้ากายบริหารบนเก้าอี้ เลือกท่าที่ต้องการฝึก แล้วกดปุ่มสีเขียวเพื่อเริ่มนับจังหวะ 1 ถึง 10 ครับ",
-    "meds": "หน้าตารางยาและเตือนกินยา กดติ๊กถูกในช่องสี่เหลี่ยมเมื่อรับประทานยาเรียบร้อยแล้วครับ",
-    "history": f"หน้าประวัติและความสำเร็จ เดือนนี้คุณ{st.session_state.profile['nickname']} ออกกำลังกายสำเร็จแล้ว {len(st.session_state.completed_dates)} วัน เยี่ยมมากครับ",
-    "health": "หน้าบันทึกสุขภาพรายวัน กดปุ่มบวกหรือลบเพื่อใส่ค่าความดัน น้ำตาล และน้ำหนักตัวครับ",
-    "reminder": "หน้าตั้งเวลาเตือนขยับร่างกาย ตั้งชั่วโมงและนาทีที่ต้องการ แล้วกดบันทึกครับ",
-    "sos": f"หน้ายืนยันแจ้งเหตุฉุกเฉิน กดปุ่มสีแดงเพื่อโทรหา {st.session_state.profile['em_name']} ทันทีครับ"
+    "home": f"สวัสดีค่ะ คุณ{st.session_state.profile['nickname']} เลือกเมนูที่ต้องการได้เลยนะคะ สีเขียวเริ่มออกกำลังกาย สีชมพูตารางกินยา สีส้มประวัติสะสมดาว สีเหลืองบันทึกสุขภาพ สีฟ้าตั้งเวลาเตือน และสีแดงด้านล่างสุดสำหรับขอความช่วยเหลือฉุกเฉินค่ะ",
+    "setup": "หน้าตั้งค่าข้อมูลผู้ใช้งาน กรอกชื่อเล่น อายุ และเบอร์โทรศัพท์ฉุกเฉิน แล้วกดปุ่มสีเขียวด้านล่างนะคะ",
+    "workout": "หน้ากายบริหารบนเก้าอี้ เลือกท่าที่ต้องการฝึก แล้วกดปุ่มสีเขียวเพื่อเริ่มนับจังหวะ 1 ถึง 10 ค่ะ",
+    "meds": "หน้าตารางยาและเตือนกินยา กดติ๊กถูกในช่องสี่เหลี่ยมเมื่อรับประทานยาเรียบร้อยแล้วนะคะ",
+    "history": f"หน้าประวัติและความสำเร็จ เดือนนี้คุณ{st.session_state.profile['nickname']} ออกกำลังกายสำเร็จแล้ว {len(st.session_state.completed_dates)} วัน เยี่ยมมากเลยค่ะ",
+    "health": "หน้าบันทึกสุขภาพรายวัน กดปุ่มบวกหรือลบเพื่อใส่ค่าความดัน น้ำตาล และน้ำหนักตัวค่ะ",
+    "reminder": "หน้าตั้งเวลาเตือนขยับร่างกาย ตั้งชั่วโมงและนาทีที่ต้องการ แล้วกดบันทึกนะคะ",
+    "sos": f"หน้ายืนยันแจ้งเหตุฉุกเฉิน กดปุ่มสีแดงเพื่อโทรหา {st.session_state.profile['em_name']} ทันทีค่ะ"
 }
 
-if st.button("🔊 อ่านหน้านี้ให้ฟัง (เสียงภาษาไทย)", key="btn_speak", use_container_width=True):
-    speak_thai(voice_guides.get(st.session_state.page, "ยินดีต้อนรับสู่แอปสุขกายใจครับ"))
+if st.button("🔊 อ่านหน้านี้ให้ฟัง (เสียงผู้ช่วย AI)", key="btn_speak", use_container_width=True):
+    speak_thai(voice_guides.get(st.session_state.page, "ยินดีต้อนรับสู่แอปสุขกายใจค่ะ"))
 
 st.write("")
 
@@ -424,35 +412,35 @@ if st.session_state.page == "home":
         st.rerun()
 
     if st.button("🏃 เริ่มออกกำลังกาย / ยืดเส้น\nกายบริหารบนเก้าอี้ ปลอดภัย ไม่ล้ม", key="btn_workout", use_container_width=True):
-        st.session_state.voice_msg = "เลือกท่ากายบริหารบนเก้าอี้ที่ต้องการฝึกได้เลยครับ"
+        st.session_state.voice_msg = "เลือกท่ากายบริหารบนเก้าอี้ที่ต้องการฝึกได้เลยนะคะ"
         st.session_state.page = "workout"
         st.rerun()
 
     pending_meds = sum(1 for m in st.session_state.meds if not m["taken"])
     med_sub = f"รอรับประทาน {pending_meds} รายการ" if pending_meds > 0 else "รับประทานครบแล้ววันนี้ ✓"
     if st.button(f"💊 ตารางยา / เตือนกินยา\n{med_sub}", key="btn_meds", use_container_width=True):
-        st.session_state.voice_msg = "หน้าตารางยาและเตือนกินยาครับ"
+        st.session_state.voice_msg = "หน้าตารางยาและเตือนกินยาค่ะ"
         st.session_state.page = "meds"
         st.rerun()
 
     if st.button(f"📅 ประวัติ & สะสมดาว\nเดือนนี้สำเร็จแล้ว: {len(st.session_state.completed_dates)} วัน ⭐", key="btn_history", use_container_width=True):
-        st.session_state.voice_msg = f"เดือนนี้คุณ{p['nickname']} ออกกำลังกายสำเร็จแล้ว {len(st.session_state.completed_dates)} วันครับ"
+        st.session_state.voice_msg = f"เดือนนี้คุณ{p['nickname']} ออกกำลังกายสำเร็จแล้ว {len(st.session_state.completed_dates)} วันค่ะ"
         st.session_state.page = "history"
         st.rerun()
 
     if st.button("🩺 บันทึกสุขภาพรายวัน\nความดันโลหิต, น้ำตาล & น้ำหนักตัว", key="btn_health", use_container_width=True):
-        st.session_state.voice_msg = "หน้าบันทึกค่าความดันโลหิต น้ำตาล และน้ำหนักตัวครับ"
+        st.session_state.voice_msg = "หน้าบันทึกค่าความดันโลหิต น้ำตาล และน้ำหนักตัวค่ะ"
         st.session_state.page = "health"
         st.rerun()
 
     rem = st.session_state.reminder
     if st.button(f"⏰ ตั้งค่าการแจ้งเตือน\nเตือนขยับร่างกาย (เวลา {rem['hour']:02d}:{rem['minute']:02d} น.)", key="btn_reminder", use_container_width=True):
-        st.session_state.voice_msg = "หน้าตั้งเวลาเตือนขยับร่างกายครับ"
+        st.session_state.voice_msg = "หน้าตั้งเวลาเตือนขยับร่างกายค่ะ"
         st.session_state.page = "reminder"
         st.rerun()
 
     if st.button("🚨 ฉุกเฉิน / SOS", key="btn_sos", use_container_width=True):
-        st.session_state.voice_msg = f"หน้ายืนยันการโทรฉุกเฉินหา {p['em_name']} ครับ"
+        st.session_state.voice_msg = f"หน้ายืนยันการโทรฉุกเฉินหา {p['em_name']} ค่ะ"
         st.session_state.page = "sos"
         st.rerun()
 
@@ -487,7 +475,7 @@ elif st.session_state.page == "setup":
             st.session_state.profile["nickname"] = nick.strip()
             st.session_state.profile["em_name"] = em_name.strip() or "ญาติผู้ดูแล"
             st.session_state.profile["em_phone"] = em_phone.strip()
-            st.session_state.voice_msg = f"บันทึกข้อมูลคุณ{nick.strip()} เรียบร้อยครับ"
+            st.session_state.voice_msg = f"บันทึกข้อมูลคุณ{nick.strip()} เรียบร้อยค่ะ"
             st.session_state.page = "home"
             st.rerun()
         else:
@@ -517,17 +505,17 @@ elif st.session_state.page == "workout":
     st.info(f"💡 วิธีทำ: {guides[exercise]}")
 
     if st.button("▶️ เริ่มนับจังหวะอัตโนมัติ (1 - 10)", type="primary", use_container_width=True):
-        speak_thai(f"เริ่มนับจังหวะช้าๆ นะครับ {guides[exercise]}")
-        time.sleep(2)
+        speak_thai(f"เริ่มนับจังหวะช้าๆ นะคะ {guides[exercise]}")
+        time.sleep(3.5)
         progress_bar = st.progress(0)
         status_text = st.empty()
         for i in range(1, 11):
             status_text.markdown(f"<h1 style='text-align:center; color:#059669; font-size:38px;'>จังหวะที่ : {i} / 10</h1>", unsafe_allow_html=True)
             progress_bar.progress(i * 10)
             speak_thai(str(i))
-            time.sleep(1.5)
+            time.sleep(1.6)
         st.balloons()
-        speak_thai(f"ครบ 10 ครั้งแล้ว เยี่ยมมากครับคุณ{st.session_state.profile['nickname']}")
+        speak_thai(f"ครบ 10 ครั้งแล้ว เยี่ยมมากเลยค่ะคุณ{st.session_state.profile['nickname']}")
         st.success(f"🎉 ครบ 10 ครั้งแล้ว เยี่ยมมากครับคุณ{st.session_state.profile['nickname']}!")
 
     if st.button("✅ ออกกำลังกายเสร็จแล้ว (บันทึกผล)", type="primary", use_container_width=True):
@@ -535,7 +523,7 @@ elif st.session_state.page == "workout":
         if today not in st.session_state.completed_dates:
             st.session_state.completed_dates.append(today)
             st.session_state.completed_dates.sort()
-        st.session_state.voice_msg = f"บันทึกการออกกำลังกายเรียบร้อยแล้ว เก่งมากครับคุณ{st.session_state.profile['nickname']}"
+        st.session_state.voice_msg = f"บันทึกการออกกำลังกายเรียบร้อยแล้ว เก่งมากค่ะคุณ{st.session_state.profile['nickname']}"
         st.session_state.page = "home"
         st.rerun()
 
@@ -555,7 +543,7 @@ elif st.session_state.page == "meds":
         if st.form_submit_button("➕ เพิ่มรายการยา", type="primary", use_container_width=True):
             if new_med.strip():
                 st.session_state.meds.append({"name": new_med.strip(), "time": med_time, "taken": False})
-                st.session_state.voice_msg = f"เพิ่มรายการ {new_med.strip()} เรียบร้อยครับ"
+                st.session_state.voice_msg = f"เพิ่มรายการ {new_med.strip()} เรียบร้อยค่ะ"
                 st.rerun()
 
     st.markdown("<p style='color:#0F172A; font-size:19px; font-weight:700; margin-top:10px;'>รายการยาของคุณ (กดติ๊กถูกเมื่อทานแล้ว):</p>", unsafe_allow_html=True)
@@ -608,11 +596,11 @@ elif st.session_state.page == "health":
         if sys_val >= 140 or dia_val >= 90 or sugar_val >= 126:
             status = "⚠️ ค่าค่อนข้างสูง ควรนั่งพักและปรึกษาแพทย์"
             st.warning(status)
-            speak_thai("ค่าค่อนข้างสูง ควรนั่งพักและปรึกษาแพทย์นะครับ")
+            speak_thai("ค่าค่อนข้างสูง ควรนั่งพักและปรึกษาแพทย์นะคะ")
         else:
             status = "✅ เกณฑ์ปกติ สุขภาพแข็งแรงดีครับ"
             st.success(status)
-            speak_thai("บันทึกเรียบร้อย ค่าสุขภาพอยู่ในเกณฑ์ปกติ แข็งแรงดีครับ")
+            speak_thai("บันทึกเรียบร้อย ค่าสุขภาพอยู่ในเกณฑ์ปกติ แข็งแรงดีค่ะ")
         
         now_str = datetime.now().strftime("วันนี้ %H:%M")
         st.session_state.health_logs.insert(0, {
@@ -637,14 +625,14 @@ elif st.session_state.page == "reminder":
 
     st.write("")
     if st.button("🔔 ทดสอบเสียงและข้อความแจ้งเตือน", type="secondary", use_container_width=True):
-        msg = f"สวัสดีครับคุณ{st.session_state.profile['nickname']} ได้เวลา {h:02d} นาฬิกา {m:02d} นาที แล้ว มายืดเส้นยืดสายบนเก้าอี้กันนะครับ"
+        msg = f"สวัสดีค่ะคุณ{st.session_state.profile['nickname']} ได้เวลา {h:02d} นาฬิกา {m:02d} นาที แล้ว มายืดเส้นยืดสายบนเก้าอี้กันนะคะ"
         speak_thai(msg)
         st.info(f"🔔 แจ้งเตือน: {msg}")
 
     if st.button("💾 บันทึกการตั้งค่าเวลา", type="primary", use_container_width=True):
         st.session_state.reminder["hour"] = h
         st.session_state.reminder["minute"] = m
-        st.session_state.voice_msg = f"บันทึกเวลาแจ้งเตือน {h:02d} นาฬิกา {m:02d} นาที เรียบร้อยครับ"
+        st.session_state.voice_msg = f"บันทึกเวลาแจ้งเตือน {h:02d} นาฬิกา {m:02d} นาที เรียบร้อยค่ะ"
         st.session_state.page = "home"
         st.rerun()
 
@@ -667,7 +655,7 @@ elif st.session_state.page == "sos":
     """, unsafe_allow_html=True)
 
     if st.button("📞 ยืนยัน! โทรออกและส่งพิกัด GPS ทันที", key="btn_sos_confirm", use_container_width=True):
-        speak_thai(f"กำลังโทรหา {p['em_name']} และส่งพิกัดตำแหน่งของคุณ{p['nickname']} แล้วครับ")
+        speak_thai(f"กำลังโทรหา {p['em_name']} และส่งพิกัดตำแหน่งของคุณ{p['nickname']} แล้วค่ะ")
         st.error(f"🚨 กำลังโทรหา {p['em_name']} ({p['em_phone']}) และส่งพิกัด GPS ของคุณ{p['nickname']} แล้วครับ!")
 
     if st.button("❌ ยกเลิก / กลับหน้าหลัก", type="secondary", use_container_width=True):
