@@ -428,7 +428,7 @@ if st.session_state.page == "home":
         st.session_state.page = "history"
         st.rerun()
 
-    if st.button("🩺 บันทึกสุขภาพรายวัน\nความดันโลหิต, น้ำตาล และน้ำหนักตัว", key="btn_health", use_container_width=True):
+    if st.button("🩺 บันทึกสุขภาพรายวัน\nความดันโลหิต น้ำตาล และน้ำหนักตัว", key="btn_health", use_container_width=True):
         st.session_state.voice_msg = "หน้าบันทึกค่าความดันโลหิต น้ำตาล และน้ำหนักตัวครับ"
         st.session_state.page = "health"
         st.rerun()
